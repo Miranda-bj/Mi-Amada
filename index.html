@@ -2,12 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Para Ti ❤️</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -16,10 +16,12 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       min-height: 100vh;
+      min-height: -webkit-fill-available;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -29,6 +31,10 @@
       position: relative;
     }
 
+    html {
+      height: -webkit-fill-available;
+    }
+
     .glow-overlay {
       position: fixed;
       top: 0;
@@ -36,44 +42,45 @@
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      box-shadow: inset 0 0 120px rgba(255, 0, 85, 0.4);
+      box-shadow: inset 0 0 80px rgba(255, 0, 85, 0.4);
       z-index: 1;
     }
 
-    /* Corazones flotantes gigantes en el fondo */
+    /* Corazones flotantes ajustados a tamaño móvil */
     .floating-heart {
       position: fixed;
       user-select: none;
       pointer-events: none;
       z-index: 2;
       animation: floatAround infinite ease-in-out alternate;
-      filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6)) 
-              drop-shadow(0 0 25px rgba(255, 0, 85, 0.7));
+      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6)) 
+              drop-shadow(0 0 15px rgba(255, 0, 85, 0.7));
     }
 
     @keyframes floatAround {
       0% { transform: translate(0, 0) scale(0.9) rotate(-10deg); }
-      50% { transform: translate(35px, -45px) scale(1.1) rotate(10deg); }
-      100% { transform: translate(-25px, -85px) scale(0.95) rotate(-5deg); }
+      50% { transform: translate(15px, -25px) scale(1.05) rotate(10deg); }
+      100% { transform: translate(-15px, -45px) scale(0.95) rotate(-5deg); }
     }
 
-    /* --- PANTALLA INICIAL DE LA CARTA --- */
+    /* --- PANTALLA INICIAL SOBRE 3D MÓVIL --- */
     .envelope-screen {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      background: rgba(12, 0, 6, 0.92);
-      backdrop-filter: blur(12px);
+      background: rgba(12, 0, 6, 0.94);
+      backdrop-filter: blur(10px);
       z-index: 100;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       cursor: pointer;
-      transition: opacity 1s ease, visibility 1s ease;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
       perspective: 1000px;
+      padding: 20px;
     }
 
     .envelope-screen.hidden {
@@ -84,16 +91,12 @@
 
     .envelope-wrapper {
       position: relative;
-      width: 320px;
-      height: 220px;
+      width: 270px;
+      height: 180px;
       background: #800020;
-      border-radius: 12px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.8), 0 0 30px rgba(255, 0, 85, 0.4);
-      transition: transform 0.8s ease;
-    }
-
-    .envelope-wrapper:hover {
-      transform: scale(1.03);
+      border-radius: 10px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.8), 0 0 20px rgba(255, 0, 85, 0.3);
+      transition: transform 0.6s ease;
     }
 
     /* Solapa superior del sobre */
@@ -103,11 +106,11 @@
       left: 0;
       width: 0;
       height: 0;
-      border-left: 160px solid transparent;
-      border-right: 160px solid transparent;
-      border-top: 125px solid #a30029;
+      border-left: 135px solid transparent;
+      border-right: 135px solid transparent;
+      border-top: 100px solid #a30029;
       transform-origin: top;
-      transition: transform 0.8s ease;
+      transition: transform 0.6s ease;
       z-index: 5;
     }
 
@@ -118,48 +121,47 @@
       left: 0;
       width: 100%;
       height: 100%;
-      border-left: 160px solid #66001a;
-      border-right: 160px solid #66001a;
-      border-bottom: 110px solid #520015;
-      border-top: 110px solid transparent;
-      border-radius: 0 0 12px 12px;
+      border-left: 135px solid #66001a;
+      border-right: 135px solid #66001a;
+      border-bottom: 90px solid #520015;
+      border-top: 90px solid transparent;
+      border-radius: 0 0 10px 10px;
       z-index: 4;
     }
 
     /* Carta saliendo del sobre */
     .envelope-paper {
       position: absolute;
-      bottom: 10px;
-      left: 15px;
-      width: 290px;
-      height: 190px;
+      bottom: 8px;
+      left: 10px;
+      width: 250px;
+      height: 160px;
       background: #fffdf9;
-      border-radius: 8px;
-      box-shadow: 0 -5px 15px rgba(0,0,0,0.2);
+      border-radius: 6px;
+      box-shadow: 0 -3px 10px rgba(0,0,0,0.2);
       z-index: 3;
-      transition: transform 0.8s ease;
+      transition: transform 0.6s ease;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 15px;
       text-align: center;
     }
 
     .paper-preview-text {
       font-family: 'Great Vibes', cursive;
-      font-size: 1.8rem;
+      font-size: 1.5rem;
       color: #800020;
     }
 
-    /* Sello de cera / botón para abrir */
+    /* Sello de cera */
     .seal-btn {
       position: absolute;
-      top: 105px;
+      top: 80px;
       left: 50%;
       transform: translateX(-50%);
-      width: 60px;
-      height: 60px;
+      width: 50px;
+      height: 50px;
       background: radial-gradient(circle, #ff0055 0%, #990033 100%);
       border: 2px solid #ffccd5;
       border-radius: 50%;
@@ -167,30 +169,31 @@
       justify-content: center;
       align-items: center;
       color: #ffffff;
-      font-size: 1.6rem;
-      box-shadow: 0 0 20px #ff0055, 0 4px 10px rgba(0,0,0,0.5);
+      font-size: 1.3rem;
+      box-shadow: 0 0 15px #ff0055, 0 4px 8px rgba(0,0,0,0.5);
       z-index: 6;
       animation: pulseSeal 1.8s infinite;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.3s ease;
     }
 
     @keyframes pulseSeal {
       0% { transform: translateX(-50%) scale(1); }
-      50% { transform: translateX(-50%) scale(1.12); }
+      50% { transform: translateX(-50%) scale(1.1); }
       100% { transform: translateX(-50%) scale(1); }
     }
 
     .envelope-instruction {
-      margin-top: 35px;
+      margin-top: 25px;
       color: #ffccd5;
-      font-size: 1.1rem;
-      letter-spacing: 2px;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       font-family: 'Montserrat', sans-serif;
-      text-shadow: 0 0 10px #ff0055;
+      text-shadow: 0 0 8px #ff0055;
+      text-align: center;
     }
 
-    /* Animación al abrir la carta */
+    /* Animación de apertura */
     .envelope-screen.opening .envelope-flap {
       transform: rotateX(180deg);
       z-index: 2;
@@ -201,27 +204,27 @@
     }
 
     .envelope-screen.opening .envelope-paper {
-      transform: translateY(-80px) scale(1.05);
+      transform: translateY(-60px) scale(1.02);
       z-index: 5;
     }
 
-    /* --- TARJETA PRINCIPAL (ESTILO CARTA CLÁSICA Y ELEGANTE) --- */
+    /* --- TARJETA PRINCIPAL ADAPTADA A MÓVIL --- */
     .card {
       position: relative;
       z-index: 10;
       background: #fffdf9;
       border: 1px solid #e0c9a6;
-      border-radius: 12px;
-      padding: 50px 40px;
-      max-width: 580px;
-      width: 90%;
+      border-radius: 16px;
+      padding: 30px 20px;
+      width: 88vw;
+      max-width: 400px;
       text-align: center;
-      box-shadow: 0 0 50px rgba(255, 0, 85, 0.4), 0 20px 40px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 35px rgba(255, 0, 85, 0.35), 0 15px 30px rgba(0, 0, 0, 0.6);
       background-image: radial-gradient(#e0c9a6 0.75px, transparent 0.75px);
-      background-size: 16px 16px;
+      background-size: 14px 14px;
       opacity: 0;
-      transform: scale(0.85);
-      transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+      transform: scale(0.9);
+      transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
     }
 
     .card.show {
@@ -229,54 +232,54 @@
       transform: scale(1);
     }
 
-    /* Borde interno vintage */
+    /* Borde interno vintage elegante */
     .card-border {
       position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      bottom: 12px;
-      border: 2px solid #800020;
-      border-radius: 8px;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      border: 1.5px solid #800020;
+      border-radius: 12px;
       pointer-events: none;
     }
 
     .letter-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 3.2rem;
+      font-size: 2rem;
       color: #520015;
-      margin-bottom: 25px;
-      line-height: 1.2;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 15px;
+      line-height: 1.25;
+      padding: 0 5px;
     }
 
     .letter-body {
       font-family: 'Dancing Script', cursive;
-      font-size: 2.2rem;
+      font-size: 1.35rem;
       color: #2b0312;
-      line-height: 1.6;
-      margin-bottom: 35px;
+      line-height: 1.45;
+      margin-bottom: 25px;
+      padding: 0 5px;
     }
 
     .btn-magic {
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
-      font-size: 1.1rem;
+      font-size: 0.9rem;
       background: linear-gradient(45deg, #800020, #ff0055);
       color: #ffffff;
       border: none;
-      padding: 16px 40px;
+      padding: 12px 28px;
       border-radius: 50px;
       cursor: pointer;
-      box-shadow: 0 4px 20px rgba(128, 0, 32, 0.5);
+      box-shadow: 0 4px 15px rgba(128, 0, 32, 0.4);
       transition: all 0.3s ease;
       outline: none;
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
     }
 
-    .btn-magic:hover {
-      transform: translateY(-2px) scale(1.05);
-      box-shadow: 0 0 25px #ff0055, 0 6px 25px rgba(0, 0, 0, 0.4);
+    .btn-magic:active {
+      transform: scale(0.96);
     }
 
     .magic-overlay {
@@ -289,51 +292,42 @@
       z-index: 20;
     }
 
-    /* Flores elegantes flotantes */
+    /* Flores tamaño adecuado a pantalla de celular */
     .magic-flower {
       position: absolute;
       animation: floatUpRotate 4s forwards ease-out;
-      filter: drop-shadow(0 0 12px #ffffff) drop-shadow(0 0 20px #ff0055);
+      filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 15px #ff0055);
     }
 
     @keyframes floatUpRotate {
-      0% { opacity: 0; transform: translateY(50px) scale(0.3) rotate(0deg); }
-      30% { opacity: 1; transform: translateY(-20px) scale(1.2) rotate(180deg); }
-      100% { opacity: 0; transform: translateY(-120px) scale(1.5) rotate(360deg); }
+      0% { opacity: 0; transform: translateY(30px) scale(0.3) rotate(0deg); }
+      30% { opacity: 1; transform: translateY(-15px) scale(1) rotate(180deg); }
+      100% { opacity: 0; transform: translateY(-80px) scale(1.2) rotate(360deg); }
     }
 
-    /* Frases elegantes continuas e infinitas por toda la pantalla */
+    /* Frases flotantes proporcionales a móvil */
     .floating-phrase {
       position: absolute;
       font-family: 'Great Vibes', cursive;
-      font-size: 3.2rem;
+      font-size: 2rem;
       color: #ffffff;
-      text-shadow: 0 0 15px #ff0055, 0 0 25px #ffffff, 0 0 35px #ff007f;
+      text-shadow: 0 0 10px #ff0055, 0 0 18px #ffffff;
       white-space: nowrap;
       user-select: none;
       pointer-events: none;
-      animation: continuousPhrase 5s ease-in-out infinite alternate;
+      animation: continuousPhrase 4.5s ease-in-out infinite alternate;
     }
 
     @keyframes continuousPhrase {
-      0% {
-        opacity: 0;
-        transform: scale(0.7) translateY(20px);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1.1) translateY(-15px);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(0.9) translateY(-40px);
-      }
+      0% { opacity: 0; transform: scale(0.8) translateY(10px); }
+      50% { opacity: 1; transform: scale(1.05) translateY(-10px); }
+      100% { opacity: 0; transform: scale(0.9) translateY(-25px); }
     }
   </style>
 </head>
 <body>
 
-  <!-- Pantalla estilo Sobre de Carta 3D -->
+  <!-- Sobre de Carta 3D Móvil -->
   <div class="envelope-screen" id="envelopeScreen">
     <div class="envelope-wrapper">
       <div class="envelope-flap"></div>
@@ -349,7 +343,7 @@
   <div class="glow-overlay"></div>
   <div id="magicOverlay" class="magic-overlay"></div>
 
-  <!-- Tarjeta con el mensaje -->
+  <!-- Tarjeta con el mensaje principal -->
   <div class="card" id="mainCard">
     <div class="card-border"></div>
     
@@ -382,7 +376,7 @@
       setTimeout(() => {
         envelopeScreen.classList.add('hidden');
         mainCard.classList.add('show');
-      }, 900);
+      }, 750);
     });
 
     const heartColors = ['#ff0055', '#ff007f', '#e60000', '#990066', '#b30047', '#cc0088', '#ffffff'];
@@ -403,23 +397,23 @@
       </svg>`;
     }
 
-    /* Genera corazones gigantes por todo el fondo */
+    /* Genera corazones en el fondo proporcionales a pantallas móviles */
     function generateBackgroundHearts() {
-      const heartCount = 28;
+      const heartCount = 20;
 
       for (let i = 0; i < heartCount; i++) {
         const heart = document.createElement('div');
         heart.className = 'floating-heart';
         
         const color = heartColors[Math.floor(Math.random() * heartColors.length)];
-        const size = Math.floor(Math.random() * 50) + 70;
+        const size = Math.floor(Math.random() * 25) + 35; // Rango óptimo móvil: 35px a 60px
         
         heart.innerHTML = createHeartSVG(color, size);
         
-        heart.style.left = (Math.random() * 90) + 'vw';
-        heart.style.top = (Math.random() * 88) + 'vh';
+        heart.style.left = (Math.random() * 85) + 'vw';
+        heart.style.top = (Math.random() * 85) + 'vh';
         
-        heart.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
         heart.style.animationDelay = (Math.random() * -5) + 's';
         
         document.body.appendChild(heart);
@@ -436,61 +430,58 @@
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
 
-      /* 1. Confetti y Fuegos Artificiales */
-      const end = Date.now() + 4000;
+      /* 1. Confetti y Fuegos Artificiales adaptados a pantalla táctil */
+      const end = Date.now() + 3500;
       const interval = setInterval(() => {
         if (Date.now() > end) return clearInterval(interval);
 
         confetti({
-          particleCount: 50,
-          startVelocity: 35,
+          particleCount: 35,
+          startVelocity: 30,
           spread: 360,
           origin: { x: Math.random(), y: Math.random() - 0.2 },
           colors: ['#ff0055', '#ff007f', '#ffffff', '#ffeb3b', '#cc0088']
         });
-      }, 150);
+      }, 160);
 
-      /* 2. Lluvia masiva de flores */
-      for (let i = 0; i < 25; i++) {
+      /* 2. Lluvia de flores */
+      for (let i = 0; i < 18; i++) {
         setTimeout(() => {
           const flower = document.createElement('div');
           flower.className = 'magic-flower';
-          const size = Math.floor(Math.random() * 30) + 50;
+          const size = Math.floor(Math.random() * 20) + 35;
           const color = heartColors[Math.floor(Math.random() * heartColors.length)];
           flower.innerHTML = createFlowerSVG(color, size);
-          flower.style.left = (Math.random() * 85 + 5) + 'vw';
+          flower.style.left = (Math.random() * 80 + 10) + 'vw';
           flower.style.top = (Math.random() * 70 + 15) + 'vh';
           magicOverlay.appendChild(flower);
 
           setTimeout(() => flower.remove(), 4000);
-        }, i * 120);
+        }, i * 140);
       }
 
-      /* 3. Frases permanentes e infinitas por toda la pantalla */
+      /* 3. Frases flotantes permanentes por la pantalla del celular */
       if (!isEffectActive) {
         isEffectActive = true;
 
-        // Generamos un ciclo continuo de frases distribuidas aleatoriamente
         setInterval(() => {
           const phraseDiv = document.createElement('div');
           phraseDiv.className = 'floating-phrase';
           phraseDiv.innerText = phrases[Math.floor(Math.random() * phrases.length)];
           
-          // Posiciones aleatorias por TODA la pantalla (evitando los bordes extremos)
-          phraseDiv.style.left = (Math.random() * 70 + 10) + 'vw';
-          phraseDiv.style.top = (Math.random() * 75 + 10) + 'vh';
+          // Posición dentro de los márgenes visibles del teléfono
+          phraseDiv.style.left = (Math.random() * 50 + 10) + 'vw';
+          phraseDiv.style.top = (Math.random() * 70 + 10) + 'vh';
           
-          // Variación en la velocidad de la animación
-          const duration = (Math.random() * 2 + 4);
+          const duration = (Math.random() * 1.5 + 4);
           phraseDiv.style.animationDuration = duration + 's';
 
           magicOverlay.appendChild(phraseDiv);
 
-          // Se remueve automáticamente al terminar su ciclo para evitar sobrecargar el documento
           setTimeout(() => {
             phraseDiv.remove();
           }, duration * 1000);
-        }, 1200);
+        }, 1400);
       }
     });
   </script>
