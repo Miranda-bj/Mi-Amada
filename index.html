@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Para Ti ❤️</title>
+  <title>Para Mi Amada Angeles ❤️</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
@@ -208,23 +208,23 @@
       z-index: 5;
     }
 
-    /* --- TARJETA PRINCIPAL ADAPTADA A MÓVIL --- */
+    /* --- MARCO ESTÁTICO DE LA TARJETA --- */
     .card {
       position: relative;
       z-index: 10;
       background: #fffdf9;
       border: 1px solid #e0c9a6;
       border-radius: 16px;
-      padding: 30px 20px;
       width: 88vw;
       max-width: 400px;
-      text-align: center;
+      height: 80vh;
       box-shadow: 0 0 35px rgba(255, 0, 85, 0.35), 0 15px 30px rgba(0, 0, 0, 0.6);
       background-image: radial-gradient(#e0c9a6 0.75px, transparent 0.75px);
       background-size: 14px 14px;
       opacity: 0;
       transform: scale(0.9);
       transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+      overflow: hidden;
     }
 
     .card.show {
@@ -232,7 +232,7 @@
       transform: scale(1);
     }
 
-    /* Borde interno vintage elegante */
+    /* Borde interno vintage totalmente FIJO */
     .card-border {
       position: absolute;
       top: 8px;
@@ -242,11 +242,33 @@
       border: 1.5px solid #800020;
       border-radius: 12px;
       pointer-events: none;
+      z-index: 12;
+    }
+
+    /* CONTENEDOR INTERNO QUE HACE SCROLL */
+    .card-content {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      padding: 25px 20px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      text-align: center;
+    }
+
+    /* Barra de desplazamiento discreta */
+    .card-content::-webkit-scrollbar {
+      width: 4px;
+    }
+    .card-content::-webkit-scrollbar-thumb {
+      background: rgba(128, 0, 32, 0.3);
+      border-radius: 10px;
     }
 
     .letter-title {
       font-family: 'Great Vibes', cursive;
-      font-size: 2rem;
+      font-size: 2.2rem;
       color: #520015;
       margin-bottom: 15px;
       line-height: 1.25;
@@ -254,12 +276,14 @@
     }
 
     .letter-body {
-      font-family: 'Dancing Script', cursive;
-      font-size: 1.35rem;
+      font-family: 'Caveat', cursive;
+      font-size: 1.45rem;
       color: #2b0312;
-      line-height: 1.45;
+      line-height: 1.5;
       margin-bottom: 25px;
       padding: 0 5px;
+      white-space: pre-line;
+      text-align: left;
     }
 
     .btn-magic {
@@ -276,6 +300,9 @@
       transition: all 0.3s ease;
       outline: none;
       letter-spacing: 0.5px;
+      display: inline-block;
+      margin-top: 10px;
+      margin-bottom: 10px;
     }
 
     .btn-magic:active {
@@ -333,29 +360,43 @@
       <div class="envelope-flap"></div>
       <div class="envelope-pockets"></div>
       <div class="envelope-paper">
-        <div class="paper-preview-text">Para Ti... ❤️</div>
+        <div class="paper-preview-text">Para Ti Mi Vida... ❤️</div>
       </div>
       <div class="seal-btn">❤️</div>
     </div>
-    <div class="envelope-instruction">Toca la carta para abrir</div>
+    <div class="envelope-instruction">Con mucho Amor ❤️</div>
   </div>
 
   <div class="glow-overlay"></div>
   <div id="magicOverlay" class="magic-overlay"></div>
 
-  <!-- Tarjeta con el mensaje principal -->
+  <!-- Tarjeta con borde fijo y área deslizable separada -->
   <div class="card" id="mainCard">
     <div class="card-border"></div>
     
-    <div class="letter-title">
-      Para la mujer que quiero, y espero que lo nuestro sea bonito
-    </div>
-    
-    <div class="letter-body">
-      Cada detalle a tu lado cuenta. Gracias por estar aquí y hacer que todo valga la pena.
-    </div>
+    <div class="card-content">
+      <div class="letter-title">
+        Para la mujer que Amo Mi adorada Ángeles 🌷
+      </div>
+      
+      <div class="letter-body">
+Hay noches en las que me detengo a pensar en todo lo que siento por ti y me doy cuenta de que las palabras a veces se quedan cortas. A veces el amor es tanto que siento que exploto por dentro, sin saber muy bien dónde meter este gran sentimiento; si en mis manos, en mis besos o en cada una de esas veces que me quedo pensandote en silencio, completamente cautivado por tu voz, por tu esencia y por la paz, seguridad y confianza que solo tú me transmites.
 
-    <button class="btn-magic" id="magicBtn">Presióname ❤️</button>
+En la tranquilidad de la noche, lo único que pasa por mi mente es lo mucho que deseo cuidarte y verte feliz ❤️ Quiero que sepas que jamás volvera a estar sola, puedo tener mil problemas o días difíciles, pero si me necesita, siempre voy a estar ahí para usted ❤️ Haría lo que fuera por siempre ver una sonrisa en su rostro, porque gracias a usted me esfuerzo siempre por hacer todo bien para que se sienta segura, con confianza, amada y sobre todo que nunca este dudando sobre si hare algo que arruine lo que espero construyamos en un futuro, porque este mundo lo veo borroso y lo único que miro claro y lindo es a usted mi vida 💖🌷 Llego a mi vida como un angelito, inesperadamente, a iluminar mi camino y a darle un sentido infinitamente más bonito a todo.
+
+La extraño a diario de la manera más silenciosa que pueda existir 😔 Cuando me detengo a soñar con el futuro, en esos años que vienen, sin dudarlo la veo a usted mi vida ❤️ no imagino un mañana donde no sea mi compañera, mi mejor amiga y el amor de mi vida 🌷 Sueño con enfrentar cada desafío a su lado, celebrar cada alegría y envejecer juntos 😊 prometiendo elegirla siempre en cada uno de los días que me resten por vivir.
+
+Y al pensar en ese futuro, mi corazón no solo la abraza a usted mi vida❤️, sino también a su pequeña Airis 🌸 y a los futuros hijos que espero podamos tener 😊 Amar de verdad significa abrazar todo lo que hace feliz a la persona que amas, y ver la luz y felicidad que su hija trae a su vida hace que mi deseo de cuidarlas a las dos o a los 4 o 5 🤭 sea aún más profundo ❤️ Quiero ser el esposo y padre que toda mujer y hijos desean o sueñan tener, verlas siempre sonreír y construir un hogar donde el amor, la seguridad y la confianza nunca falten.
+
+Gracias por enseñarme a amar de esta manera tan pura, sincera y por dejarme ser el hombre más afortunado al estar a su lado 🥹 No sé qué hice para merecerte mi vida 😔 pero prometo dedicar mi vida a hacerla siempre feliz a usted y a nuestra futura familia 💖
+
+Con todo mi ser y con todo mi amor ❤️
+
+Por siempre Atte Josue 🙂
+      </div>
+
+      <button class="btn-magic" id="magicBtn">Touch Me ❤️</button>
+    </div>
   </div>
 
   <!-- Audio -->
