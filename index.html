@@ -46,7 +46,7 @@
       z-index: 1;
     }
 
-    /* Corazones flotantes ajustados a tamaño móvil */
+    /* Corazones flotantes del fondo */
     .floating-heart {
       position: fixed;
       user-select: none;
@@ -99,7 +99,6 @@
       transition: transform 0.6s ease;
     }
 
-    /* Solapa superior del sobre */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -114,7 +113,6 @@
       z-index: 5;
     }
 
-    /* Solapas laterales e inferior */
     .envelope-pockets {
       position: absolute;
       top: 0;
@@ -129,7 +127,6 @@
       z-index: 4;
     }
 
-    /* Carta saliendo del sobre */
     .envelope-paper {
       position: absolute;
       bottom: 8px;
@@ -154,7 +151,6 @@
       color: #800020;
     }
 
-    /* Sello de cera */
     .seal-btn {
       position: absolute;
       top: 80px;
@@ -193,7 +189,6 @@
       text-align: center;
     }
 
-    /* Animación de apertura */
     .envelope-screen.opening .envelope-flap {
       transform: rotateX(180deg);
       z-index: 2;
@@ -232,7 +227,6 @@
       transform: scale(1);
     }
 
-    /* Borde interno vintage totalmente FIJO */
     .card-border {
       position: absolute;
       top: 8px;
@@ -245,7 +239,6 @@
       z-index: 12;
     }
 
-    /* CONTENEDOR INTERNO QUE HACE SCROLL */
     .card-content {
       position: relative;
       z-index: 10;
@@ -257,7 +250,6 @@
       text-align: center;
     }
 
-    /* Barra de desplazamiento discreta */
     .card-content::-webkit-scrollbar {
       width: 4px;
     }
@@ -309,6 +301,43 @@
       transform: scale(0.96);
     }
 
+    /* CONTENEDOR DE EMOJIS ANIMADOS AL FRENTE DE LA CARTA */
+    .foreground-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15; /* Se ubica por delante del contenido y el borde */
+      overflow: hidden;
+    }
+
+    .front-floating-emoji {
+      position: absolute;
+      user-select: none;
+      pointer-events: none;
+      animation: floatAndFade 5s ease-in-out forwards;
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));
+    }
+
+    @keyframes floatAndFade {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.6) rotate(0deg);
+      }
+      20% {
+        opacity: 0.85;
+      }
+      80% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(1.1) rotate(15deg);
+      }
+    }
+
     .magic-overlay {
       position: fixed;
       top: 0;
@@ -319,7 +348,6 @@
       z-index: 20;
     }
 
-    /* Flores tamaño adecuado a pantalla de celular */
     .magic-flower {
       position: absolute;
       animation: floatUpRotate 4s forwards ease-out;
@@ -332,7 +360,6 @@
       100% { opacity: 0; transform: translateY(-80px) scale(1.2) rotate(360deg); }
     }
 
-    /* Frases flotantes proporcionales a móvil */
     .floating-phrase {
       position: absolute;
       font-family: 'Great Vibes', cursive;
@@ -370,9 +397,10 @@
   <div class="glow-overlay"></div>
   <div id="magicOverlay" class="magic-overlay"></div>
 
-  <!-- Tarjeta con borde fijo y área deslizable separada -->
+  <!-- Tarjeta con borde fijo, contenido desglosable y capa frontal animada -->
   <div class="card" id="mainCard">
     <div class="card-border"></div>
+    <div class="foreground-overlay" id="foregroundOverlay"></div>
     
     <div class="card-content">
       <div class="letter-title">
@@ -409,6 +437,7 @@ Por siempre Atte Josue 🙂
     const audio = document.getElementById('bgMusic');
     const envelopeScreen = document.getElementById('envelopeScreen');
     const mainCard = document.getElementById('mainCard');
+    const foregroundOverlay = document.getElementById('foregroundOverlay');
 
     envelopeScreen.addEventListener('click', () => {
       envelopeScreen.classList.add('opening');
@@ -417,8 +446,32 @@ Por siempre Atte Josue 🙂
       setTimeout(() => {
         envelopeScreen.classList.add('hidden');
         mainCard.classList.add('show');
+        startFrontEmojis(); // Inicia la animación de emojis al frente de la carta
       }, 750);
     });
+
+    /* EMOJIS ANIMADOS QUE APARECEN Y DESAPARECEN AL FRENTE DE LA CARTA */
+    const frontEmojis = ['❤️', '🌷', '💖', '🌸', '💕', '🌹', '✨', '💘'];
+
+    function startFrontEmojis() {
+      setInterval(() => {
+        const emojiEl = document.createElement('div');
+        emojiEl.className = 'front-floating-emoji';
+        emojiEl.innerText = frontEmojis[Math.floor(Math.random() * frontEmojis.length)];
+        
+        // Configuración de tamaño e imprecisión de ubicación por delante de la carta
+        const size = Math.random() * 0.8 + 1.2; // 1.2rem a 2.0rem
+        emojiEl.style.fontSize = `${size}rem`;
+        emojiEl.style.left = `${Math.random() * 80 + 10}%`;
+        emojiEl.style.top = `${Math.random() * 75 + 15}%`;
+
+        foregroundOverlay.appendChild(emojiEl);
+
+        setTimeout(() => {
+          emojiEl.remove();
+        }, 5000);
+      }, 1200);
+    }
 
     const heartColors = ['#ff0055', '#ff007f', '#e60000', '#990066', '#b30047', '#cc0088', '#ffffff'];
 
@@ -438,7 +491,6 @@ Por siempre Atte Josue 🙂
       </svg>`;
     }
 
-    /* Genera corazones en el fondo proporcionales a pantallas móviles */
     function generateBackgroundHearts() {
       const heartCount = 20;
 
@@ -447,7 +499,7 @@ Por siempre Atte Josue 🙂
         heart.className = 'floating-heart';
         
         const color = heartColors[Math.floor(Math.random() * heartColors.length)];
-        const size = Math.floor(Math.random() * 25) + 35; // Rango óptimo móvil: 35px a 60px
+        const size = Math.floor(Math.random() * 25) + 35;
         
         heart.innerHTML = createHeartSVG(color, size);
         
@@ -471,7 +523,6 @@ Por siempre Atte Josue 🙂
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
 
-      /* 1. Confetti y Fuegos Artificiales adaptados a pantalla táctil */
       const end = Date.now() + 3500;
       const interval = setInterval(() => {
         if (Date.now() > end) return clearInterval(interval);
@@ -485,7 +536,6 @@ Por siempre Atte Josue 🙂
         });
       }, 160);
 
-      /* 2. Lluvia de flores */
       for (let i = 0; i < 18; i++) {
         setTimeout(() => {
           const flower = document.createElement('div');
@@ -501,7 +551,6 @@ Por siempre Atte Josue 🙂
         }, i * 140);
       }
 
-      /* 3. Frases flotantes permanentes por la pantalla del celular */
       if (!isEffectActive) {
         isEffectActive = true;
 
@@ -510,7 +559,6 @@ Por siempre Atte Josue 🙂
           phraseDiv.className = 'floating-phrase';
           phraseDiv.innerText = phrases[Math.floor(Math.random() * phrases.length)];
           
-          // Posición dentro de los márgenes visibles del teléfono
           phraseDiv.style.left = (Math.random() * 50 + 10) + 'vw';
           phraseDiv.style.top = (Math.random() * 70 + 10) + 'vh';
           
